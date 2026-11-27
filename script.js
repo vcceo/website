@@ -46,30 +46,6 @@
     items.forEach((el) => el.classList.add('is-visible'));
   }
 
-  // Contact page: brand / talent tabs (?type=talent opens the creator form)
-  const tabs = document.querySelectorAll('.path[data-path]');
-  const select = (name, focus) => {
-    tabs.forEach((t) => {
-      const on = t.dataset.path === name;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      if (on && focus) t.focus();
-    });
-  };
-  if (tabs.length) {
-    const type = new URLSearchParams(location.search).get('type');
-    select(type === 'talent' ? 'talent' : 'brands');
-    tabs.forEach((t, i) => {
-      t.addEventListener('click', () => select(t.dataset.path));
-      t.addEventListener('keydown', (e) => {
-        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
-        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-        select(next.dataset.path, true);
-      });
-    });
-  }
-
   // Forms: POST to the form's `action` if set (e.g. Formspree); otherwise open an email draft.
   document.querySelectorAll('form[data-form]').forEach((form) => {
     const status = form.querySelector('.form__status');
